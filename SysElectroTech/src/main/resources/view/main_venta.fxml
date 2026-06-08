@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="content-scroll" stylesheets="@../css/erp-theme.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.syselectrotech.controller.VentaController">
+    <content>
+        <VBox spacing="16" style="-fx-background-color:#ffffff; -fx-padding:24;">
+            <VBox spacing="4">
+                <Label style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#b54949;" text="Registro de Ventas" />
+                <Label style="-fx-font-size:12px; -fx-text-fill:#ffffff;" text="Registro de ventas, busqueda de productos y control del carrito." />
+            </VBox>
+
+            <HBox alignment="TOP_LEFT" spacing="16">
+                <VBox spacing="14" style="-fx-background-color:#070707; -fx-background-radius:12; -fx-padding:18;                              -fx-effect:dropshadow(gaussian, rgb(255 255 255), 10, 0, 0, 2);" HBox.hgrow="ALWAYS">
+                    <Label style="-fx-font-size:14px; -fx-font-weight:bold; -fx-text-fill:#ffffff;" text="Datos de la venta" />
+                    <GridPane hgap="12" vgap="10">
+                        <Label text="Cliente:" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                        <ComboBox fx:id="cbCliente" prefWidth="260" promptText="Seleccionar cliente" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                        <Label text="Serie:" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                        <TextField fx:id="txtSerie" prefWidth="120" promptText="B001" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                        <Label text="Numero:" GridPane.columnIndex="2" />
+                        <TextField fx:id="txtNumero" prefWidth="180" promptText="000001" GridPane.columnIndex="3" />
+                  <columnConstraints>
+                     <ColumnConstraints />
+                     <ColumnConstraints />
+                     <ColumnConstraints />
+                     <ColumnConstraints />
+                  </columnConstraints>
+                  <rowConstraints>
+                     <RowConstraints />
+                     <RowConstraints />
+                  </rowConstraints>
+                    </GridPane>
+                </VBox>
+
+                <VBox prefWidth="260" spacing="10" style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:18;                              -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                    <Label style="-fx-font-size:14px; -fx-font-weight:bold; -fx-text-fill:#0F172A;" text="Resumen" />
+                    <HBox alignment="CENTER_LEFT">
+                        <Label style="-fx-text-fill:#64748B;" text="Subtotal" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblSubtotal" style="-fx-font-weight:bold;" text="S/ 0.00" />
+                    </HBox>
+                    <HBox alignment="CENTER_LEFT">
+                        <Label style="-fx-text-fill:#64748B;" text="IGV" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblIgv" style="-fx-font-weight:bold;" text="S/ 0.00" />
+                    </HBox>
+                    <Separator />
+                    <HBox alignment="CENTER_LEFT">
+                        <Label style="-fx-font-size:15px; -fx-font-weight:bold;" text="Total" />
+                        <Region HBox.hgrow="ALWAYS" />
+                        <Label fx:id="lblTotal" style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#2563EB;" text="S/ 0.00" />
+                    </HBox>
+                    <Button maxWidth="1.7976931348623157E308" onAction="#registrarVenta" style="-fx-background-color:#2563EB; -fx-text-fill:white; -fx-font-weight:bold;                                    -fx-background-radius:8; -fx-padding:10 14 10 14;" text="Registrar venta" />
+                </VBox>
+            </HBox>
+
+            <VBox spacing="12" style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:18;                          -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <ComboBox fx:id="cbProducto" prefWidth="360" promptText="Buscar producto por nombre, codigo o categoria..." />
+                    <TextField fx:id="txtCantidad" prefWidth="100" promptText="Cantidad" />
+                    <Button onAction="#agregarProducto" style="-fx-background-color:#10B981; -fx-text-fill:white; -fx-font-weight:bold;                                    -fx-background-radius:8; -fx-padding:8 16 8 16;" text="Agregar" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Button onAction="#limpiarCarrito" style="-fx-background-color:#F8FAFC; -fx-text-fill:#64748B;                                    -fx-border-color:#E2E8F0; -fx-border-radius:8; -fx-background-radius:8;" text="Limpiar carrito" />
+                </HBox>
+
+                <TableView fx:id="tblCarrito" prefHeight="300">
+                    <columns>
+                        <TableColumn fx:id="colProducto" prefWidth="260" text="Producto" />
+                        <TableColumn fx:id="colMarca" prefWidth="120" text="Marca" />
+                        <TableColumn fx:id="colCantidad" prefWidth="90" text="Cantidad" />
+                        <TableColumn fx:id="colPrecio" prefWidth="100" text="Precio" />
+                        <TableColumn fx:id="colImporte" prefWidth="110" text="Importe" />
+                        <TableColumn fx:id="colAcciones" prefWidth="120" text="Acciones" />
+                    </columns>
+                    <placeholder>
+                        <Label style="-fx-text-fill:#94A3B8;" text="Agrega productos para iniciar una venta" />
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

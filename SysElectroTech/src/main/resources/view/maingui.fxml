@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane fx:id="mainRoot" styleClass="erp-root" stylesheets="@../css/erp-theme.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.syselectrotech.controller.MainGuiController">
+
+    <!-- ===== TOPBAR ===== -->
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="0" styleClass="topbar">
+            <padding><Insets left="16" right="16" /></padding>
+            <!-- Título módulo activo -->
+            <Label fx:id="lblModulo" styleClass="topbar-title" text="Dashboard" />
+            <Region HBox.hgrow="ALWAYS" />
+            <!-- Notificaciones -->
+            <StackPane />
+            <!-- Perfil usuario -->
+            <VBox alignment="CENTER_RIGHT" prefHeight="59.0" prefWidth="88.0" style="-fx-padding:0 0 0 12;                   -fx-border-color:transparent transparent transparent #E2E8F0;                   -fx-border-width:0 0 0 1;">
+                <Label fx:id="lblUsuarioTop" styleClass="topbar-user" text="Administrador" />
+                <Label fx:id="lblPerfilTop" styleClass="topbar-role" />
+            </VBox>
+            <Label style="-fx-font-size:22px; -fx-text-fill:#64748B;                    -fx-padding:0 4 0 8;" text="👤" />
+            <HBox.margin><Insets right="12" /></HBox.margin>
+            <HBox.margin><Insets right="8" /></HBox.margin>
+            <HBox.margin><Insets left="12" /></HBox.margin>
+        </HBox>
+    </top>
+
+    <!-- ===== SIDEBAR + CONTENT ===== -->
+    <center>
+        <HBox>
+            <!-- SIDEBAR -->
+            <VBox fx:id="sidebar" styleClass="sidebar">
+                <!-- Logo -->
+                <VBox styleClass="sidebar-logo-area">
+                    <Label styleClass="sidebar-logo-text" text="⚡ SysElectroTech" />
+                    <Label styleClass="sidebar-logo-sub" text="ERP · Equipos Electrónicos" />
+                </VBox>
+
+                <!-- Sección Principal -->
+                <Label styleClass="sidebar-section-label" text="PRINCIPAL" />
+                <Button fx:id="btnDashboard" maxWidth="240" onAction="#navDashboard" styleClass="sidebar-btn, sidebar-btn-active" text="🏠  Dashboard" />
+                <Button fx:id="btnProductos" maxWidth="240" onAction="#navProductos" styleClass="sidebar-btn" text="📦  Productos" />
+                <Button fx:id="btnClientes" maxWidth="240" onAction="#navClientes" styleClass="sidebar-btn" text="👥  Clientes" />
+                <Button fx:id="btnVentas" maxWidth="240" onAction="#navVentas" styleClass="sidebar-btn" text="🛒  Registro de Ventas" />
+                <Button fx:id="btnReportes" maxWidth="240" onAction="#navReportes" styleClass="sidebar-btn" text="📊  Reportes" />
+
+                <Region VBox.vgrow="ALWAYS" />
+
+                <!-- Botón Cerrar Sesión -->
+                <VBox styleClass="sidebar-bottom">
+                    <Button maxWidth="240" onAction="#cerrarSesion" styleClass="sidebar-logout" text="🚪  Cerrar Sesión" />
+                </VBox>
+            </VBox>
+
+            <!-- CONTENT: Tab con contenido dinámico -->
+            <StackPane HBox.hgrow="ALWAYS">
+                <TabPane fx:id="tabPaneFx" styleClass="erp-tabpane" tabClosingPolicy="SELECTED_TAB" HBox.hgrow="ALWAYS" />
+                <!-- Panel de notificaciones overlay -->
+                <VBox fx:id="panelNotif" managed="false" maxHeight="400" maxWidth="300" styleClass="notif-panel" translateX="-10" translateY="5" visible="false" StackPane.alignment="TOP_RIGHT">
+                    <Label styleClass="notif-header" text="🔔  Notificaciones (3)" />
+                    <VBox fx:id="listaNotif" spacing="0" />
+                    <Button maxWidth="1.7976931348623157E308" style="-fx-background-color:transparent;-fx-text-fill:#2563EB;                                    -fx-font-size:12px;-fx-padding:10 16 12 16;-fx-cursor:hand;" text="Ver todas las notificaciones" />
+                </VBox>
+            </StackPane>
+        </HBox>
+    </center>
+</BorderPane>

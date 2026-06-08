@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<HBox fx:id="loginRoot" prefHeight="540" prefWidth="880" styleClass="login-root" stylesheets="@../css/erp-theme.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.syselectrotech.controller.LoginController">
+
+    <!-- ===== PANEL IZQUIERDO ===== -->
+    <VBox alignment="CENTER" prefWidth="400" spacing="0" styleClass="login-left-panel">
+        <padding><Insets bottom="40" left="44" right="44" top="50" /></padding>
+
+        <!-- Icono grande -->
+        <Label style="-fx-font-size:64px; -fx-text-fill:#3B82F6;                -fx-effect:dropshadow(gaussian,rgba(37,99,235,0.8),30,0.6,0,0);" text="⚡" />
+
+        <!-- Nombre del sistema -->
+        <Label style="-fx-font-size:30px;" styleClass="login-brand-title" text="SysElectroTech" />
+        <Label maxWidth="320" style="-fx-text-alignment:center;" styleClass="login-brand-subtitle" text="Gestión Inteligente de Equipos Electrónicos" wrapText="true" />
+
+        <!-- Spacer -->
+        <Region VBox.vgrow="ALWAYS" />
+
+        <!-- Chips de características -->
+        <HBox alignment="CENTER" spacing="10">
+            <Label style="-fx-background-color:rgba(37,99,235,0.25);                    -fx-text-fill:#93C5FD; -fx-background-radius:20;                    -fx-padding:5 12 5 12; -fx-font-size:11px;" text="📦 Inventario" />
+            <Label style="-fx-background-color:rgba(16,185,129,0.25);                    -fx-text-fill:#6EE7B7; -fx-background-radius:20;                    -fx-padding:5 12 5 12; -fx-font-size:11px;" text="🛒 Ventas" />
+        </HBox>
+        <Label style="-fx-text-fill:#475569; -fx-font-size:11px;" text="Sistema ERP · 2026" />
+        <VBox.margin><Insets bottom="20" /></VBox.margin>
+        <VBox.margin><Insets bottom="8" /></VBox.margin>
+        <VBox.margin><Insets top="24" /></VBox.margin>
+    </VBox>
+
+    <!-- ===== PANEL DERECHO ===== -->
+    <VBox alignment="CENTER" spacing="0" styleClass="login-right-panel" HBox.hgrow="ALWAYS">
+        <padding><Insets bottom="40" left="52" right="52" top="50" /></padding>
+
+        <!-- Encabezado -->
+        <Label styleClass="login-welcome" text="Bienvenido" />
+        <Label styleClass="login-welcome-sub" text="Ingresa tus credenciales para continuar" />
+
+        <!-- Campo Usuario -->
+        <Label styleClass="login-field-label" text="USUARIO" />
+        <TextField fx:id="txtUsuario" maxWidth="1.7976931348623157E308" promptText="Ingresa tu usuario" styleClass="login-field" />
+
+        <!-- Campo Contraseña -->
+        <Label styleClass="login-field-label" text="CONTRASEÑA" />
+        <PasswordField fx:id="txtClave" maxWidth="1.7976931348623157E308" promptText="••••••••" styleClass="login-field" />
+
+        <!-- Recordarme + Error -->
+        <HBox alignment="CENTER_LEFT">
+            <CheckBox fx:id="chkRecordar" styleClass="login-checkbox" text="Recordarme" />
+        </HBox>
+        <Label fx:id="lblError" style="-fx-text-fill:#EF4444; -fx-font-size:12px;                       -fx-min-height:18; -fx-max-width:340;" text="" wrapText="true" />
+
+        <!-- Botón principal -->
+        <Button fx:id="btnIngresar" maxWidth="1.7976931348623157E308" onAction="#login" styleClass="login-btn" text="⚡  Iniciar Sesión" />
+
+        <!-- Spacer -->
+        <Region VBox.vgrow="ALWAYS" />
+
+        <!-- Footer -->
+        <Label styleClass="login-footer" text="SysElectroTech ERP  ·  v2.0.0  ·  © 2026" />
+        <VBox.margin><Insets bottom="4" /></VBox.margin>
+        <VBox.margin><Insets bottom="36" /></VBox.margin>
+        <VBox.margin><Insets bottom="6" /></VBox.margin>
+        <VBox.margin><Insets bottom="18" /></VBox.margin>
+        <VBox.margin><Insets bottom="6" /></VBox.margin>
+        <VBox.margin><Insets bottom="12" /></VBox.margin>
+        <VBox.margin><Insets bottom="4" /></VBox.margin>
+        <VBox.margin><Insets bottom="10" /></VBox.margin>
+        <VBox.margin><Insets bottom="12" /></VBox.margin>
+    </VBox>
+</HBox>

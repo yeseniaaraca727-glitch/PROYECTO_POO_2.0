@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<StackPane xmlns="http://javafx.com/javafx/17.0.12"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="pe.edu.upeu.syselectrotech.controller.SplashController"
+           fx:id="splashRoot"
+           styleClass="splash-root"
+           stylesheets="@../css/erp-theme.css"
+           prefWidth="520" prefHeight="320">
+    <children>
+        <VBox alignment="CENTER" spacing="18" style="-fx-padding:40;">
+            <!-- Icono / Logo SVG simulado con texto grande -->
+            <Label text="⚡" style="-fx-font-size:52px; -fx-text-fill:#2563EB;
+                   -fx-effect:dropshadow(gaussian,rgba(37,99,235,0.7),24,0.6,0,0);"/>
+            <Label text="SysElectroTech" styleClass="splash-title"/>
+            <Label text="Sistema Inteligente de Ventas e Inventario de Equipos Electrónicos"
+                   styleClass="splash-subtitle" wrapText="true"
+                   style="-fx-text-alignment:center;" maxWidth="400"/>
+            <VBox spacing="6" alignment="CENTER" style="-fx-padding:8 0 0 0;">
+                <ProgressBar fx:id="progressBar" progress="0" prefWidth="340"
+                             styleClass="splash-progress"/>
+                <Label fx:id="lblEstado" text="Iniciando sistema..."
+                       styleClass="splash-version"/>
+            </VBox>
+            <Label text="v2.0.0 | SysElectroTech © 2026" styleClass="splash-version"/>
+        </VBox>
+    </children>
+</StackPane>

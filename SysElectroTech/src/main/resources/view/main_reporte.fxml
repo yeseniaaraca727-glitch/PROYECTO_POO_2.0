@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" styleClass="content-scroll" stylesheets="@../css/erp-theme.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="pe.edu.upeu.syselectrotech.controller.ReporteController">
+    <content>
+        <VBox spacing="16" style="-fx-background-color:#F1F5F9; -fx-padding:24;">
+            <VBox spacing="4">
+                <Label style="-fx-font-size:22px; -fx-font-weight:bold; -fx-text-fill:#0F172A;" text="Reportes" />
+                <Label style="-fx-font-size:12px; -fx-text-fill:#64748B;" text="Consulta de ventas, compras, inventario y movimientos." />
+            </VBox>
+
+            <HBox alignment="CENTER_LEFT" spacing="12" style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:16;                          -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                <ComboBox fx:id="cbTipoReporte" prefWidth="200" promptText="Tipo de reporte" />
+                <DatePicker fx:id="dpDesde" prefWidth="150" promptText="Desde" />
+                <DatePicker fx:id="dpHasta" prefWidth="150" promptText="Hasta" />
+                <TextField fx:id="txtFiltro" prefWidth="260" promptText="Cliente, documento o producto" />
+                <Button onAction="#consultarReporte" style="-fx-background-color:#2563EB; -fx-text-fill:white; -fx-font-weight:bold;                                -fx-background-radius:8; -fx-padding:8 16 8 16;" text="Consultar" />
+                <Region HBox.hgrow="ALWAYS" />
+            </HBox>
+
+            <HBox spacing="16">
+                <VBox spacing="4" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                    <Label styleClass="kpi-label" text="Ventas" />
+                    <Label fx:id="lblVentas" styleClass="kpi-value, kpi-value-blue" text="S/ 0.00" />
+                    <Label styleClass="chart-subtitle" text="Periodo seleccionado" />
+                </VBox>
+                <VBox spacing="4" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                    <Label styleClass="kpi-label" text="Compras" />
+                    <Label fx:id="lblCompras" styleClass="kpi-value, kpi-value-green" text="S/ 0.00" />
+                    <Label styleClass="chart-subtitle" text="Costo acumulado" />
+                </VBox>
+                <VBox spacing="4" styleClass="kpi-card" HBox.hgrow="ALWAYS">
+                    <Label styleClass="kpi-label" text="Margen" />
+                    <Label fx:id="lblMargen" style="-fx-font-size:28px; -fx-font-weight:bold; -fx-text-fill:#F59E0B;" text="0%" />
+                    <Label styleClass="chart-subtitle" text="Utilidad estimada" />
+                </VBox>
+            </HBox>
+
+            <HBox spacing="16">
+                <VBox spacing="8" styleClass="chart-card" HBox.hgrow="ALWAYS">
+                    <Label styleClass="chart-title" text="Movimiento mensual" />
+                    <LineChart fx:id="chartMensual" animated="true" legendVisible="false" prefHeight="230">
+                        <xAxis><CategoryAxis label="" /></xAxis>
+                        <yAxis><NumberAxis label="" /></yAxis>
+                    </LineChart>
+                </VBox>
+                <VBox prefWidth="320" spacing="8" styleClass="chart-card">
+                    <Label styleClass="chart-title" text="Distribucion por categoria" />
+                    <PieChart fx:id="chartCategorias" animated="true" labelsVisible="true" prefHeight="230" />
+                </VBox>
+            </HBox>
+
+            <VBox spacing="10" style="-fx-background-color:#FFFFFF; -fx-background-radius:12; -fx-padding:16;                          -fx-effect:dropshadow(gaussian, rgba(0,0,0,0.07), 10, 0, 0, 2);">
+                <Label styleClass="chart-title" text="Detalle del reporte" />
+                <TableView fx:id="tblReporte" prefHeight="260">
+                    <columns>
+                        <TableColumn fx:id="colFecha" prefWidth="130" text="Fecha" />
+                        <TableColumn fx:id="colOperacion" prefWidth="160" text="Operacion" />
+                        <TableColumn fx:id="colDocumento" prefWidth="140" text="Documento" />
+                        <TableColumn fx:id="colNombre" prefWidth="260" text="Detalle" />
+                        <TableColumn fx:id="colTotal" prefWidth="120" text="Importe" />
+                        <TableColumn fx:id="colEstado" prefWidth="140" text="Cantidad / Estado" />
+                    </columns>
+                    <placeholder>
+                        <Label style="-fx-text-fill:#94A3B8;" text="No hay datos para mostrar en el periodo seleccionado" />
+                    </placeholder>
+                </TableView>
+            </VBox>
+        </VBox>
+    </content>
+</ScrollPane>

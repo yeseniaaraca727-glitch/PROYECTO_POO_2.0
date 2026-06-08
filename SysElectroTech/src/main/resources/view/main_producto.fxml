@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.edu.upeu.syselectrotech.controller.ProductoController"
+      spacing="16"
+      stylesheets="@../css/erp-theme.css"
+      style="-fx-background-color:#ffffff; -fx-padding:24;">
+
+    <Label text="Gestión de Productos"
+           style="-fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:#070707;"/>
+
+    <GridPane hgap="12" vgap="10">
+        <Label text="Nombre:"             GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: black;"/>
+        <TextField fx:id="txtNombre"      GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="200" styleClass="text-field"/>
+        <Label text="Precio (S/):"        GridPane.rowIndex="0" GridPane.columnIndex="2" style="-fx-text-fill: black;"/>
+        <TextField fx:id="txtPu"          GridPane.rowIndex="0" GridPane.columnIndex="3" prefWidth="120" styleClass="text-field"/>
+
+        <Label text="Stock:"              GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: black;"/>
+        <TextField fx:id="txtStock"       GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="200" styleClass="text-field"/>
+        <Label text="Utilidad (%):"       GridPane.rowIndex="1" GridPane.columnIndex="2" style="-fx-text-fill: black;"/>
+        <TextField fx:id="txtUtilidad"    GridPane.rowIndex="1" GridPane.columnIndex="3" prefWidth="120" styleClass="text-field"/>
+
+        <Label text="Categoría:"          GridPane.rowIndex="2" GridPane.columnIndex="0" style="-fx-text-fill: black;"/>
+        <ComboBox fx:id="cmbCategoria"    GridPane.rowIndex="2" GridPane.columnIndex="1" prefWidth="200" styleClass="combo-box"/>
+        <Label text="Marca:"              GridPane.rowIndex="2" GridPane.columnIndex="2" style="-fx-text-fill: black;"/>
+        <ComboBox fx:id="cmbMarca"        GridPane.rowIndex="2" GridPane.columnIndex="3" prefWidth="120" styleClass="combo-box"/>
+
+        <Label text="Unidad Medida:"      GridPane.rowIndex="3" GridPane.columnIndex="0" style="-fx-text-fill: black;"/>
+        <ComboBox fx:id="cmbUnidad"       GridPane.rowIndex="3" GridPane.columnIndex="1" prefWidth="200" styleClass="combo-box"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="💾 Guardar" onAction="#guardar" styleClass="btn-primary"/>
+        <Button text="🔄 Limpiar" onAction="#limpiar" styleClass="btn-secondary"/>
+    </HBox>
+
+    <HBox spacing="8">
+        <TextField fx:id="txtBuscar" promptText="🔍 Buscar producto..."
+                   prefWidth="300" styleClass="text-field" onKeyReleased="#buscar"/>
+    </HBox>
+
+    <TableView fx:id="tblProductos" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colId"        text="ID"        prefWidth="60"/>
+            <TableColumn fx:id="colNombre"    text="Nombre"    prefWidth="180"/>
+            <TableColumn fx:id="colPu"        text="Precio"    prefWidth="90"/>
+            <TableColumn fx:id="colStock"     text="Stock"     prefWidth="80"/>
+            <TableColumn fx:id="colCategoria" text="Categoría" prefWidth="120"/>
+            <TableColumn fx:id="colMarca"     text="Marca"     prefWidth="100"/>
+            <TableColumn fx:id="colAccion"    text="Acciones"  prefWidth="150"/>
+        </columns>
+    </TableView>
+</VBox>

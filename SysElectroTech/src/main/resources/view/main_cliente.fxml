@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<VBox xmlns="http://javafx.com/javafx/17.0.12"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pe.edu.upeu.syselectrotech.controller.ClienteController"
+      spacing="16"
+      stylesheets="@../css/erp-theme.css"
+      style="-fx-background-color:#F1F5F9; -fx-padding:24;">
+
+    <Label text="Gestión de Clientes"
+           style="-fx-font-size:20px; -fx-font-weight:bold; -fx-text-fill:#0F172A;"/>
+
+    <GridPane hgap="12" vgap="10">
+        <Label text="DNI/RUC:"            GridPane.rowIndex="0" GridPane.columnIndex="0" style="-fx-text-fill: black;"/>
+        <TextField fx:id="txtDniRuc"      GridPane.rowIndex="0" GridPane.columnIndex="1" prefWidth="180" styleClass="text-field"/>
+        <Label text="Nombres:"            GridPane.rowIndex="0" GridPane.columnIndex="2" style="-fx-text-fill: black;"/>
+        <TextField fx:id="txtNombres"     GridPane.rowIndex="0" GridPane.columnIndex="3" prefWidth="220" styleClass="text-field"/>
+
+        <Label text="Rep. Legal:"         GridPane.rowIndex="1" GridPane.columnIndex="0" style="-fx-text-fill: black;"/>
+        <TextField fx:id="txtRepLegal"    GridPane.rowIndex="1" GridPane.columnIndex="1" prefWidth="180" styleClass="text-field"/>
+        <Label text="Tipo Documento:"     GridPane.rowIndex="1" GridPane.columnIndex="2" style="-fx-text-fill: black;"/>
+        <ComboBox fx:id="cmbTipoDoc"      GridPane.rowIndex="1" GridPane.columnIndex="3" prefWidth="220" styleClass="combo-box"/>
+    </GridPane>
+
+    <HBox spacing="10">
+        <Button text="💾 Guardar" onAction="#guardar" styleClass="btn-primary"/>
+        <Button text="🔄 Limpiar" onAction="#limpiar" styleClass="btn-secondary"/>
+    </HBox>
+
+    <HBox spacing="8">
+        <TextField fx:id="txtBuscar" promptText="🔍 Buscar cliente..."
+                   prefWidth="300" styleClass="text-field" onKeyReleased="#buscar"/>
+    </HBox>
+
+    <TableView fx:id="tblClientes" VBox.vgrow="ALWAYS" styleClass="table-view">
+        <columns>
+            <TableColumn fx:id="colDniRuc"   text="DNI/RUC"   prefWidth="120"/>
+            <TableColumn fx:id="colNombres"  text="Nombres"   prefWidth="220"/>
+            <TableColumn fx:id="colRepLegal" text="Rep. Legal" prefWidth="180"/>
+            <TableColumn fx:id="colTipo"     text="Tipo Doc"  prefWidth="100"/>
+            <TableColumn fx:id="colAccion"   text="Acciones"  prefWidth="150"/>
+        </columns>
+    </TableView>
+</VBox>

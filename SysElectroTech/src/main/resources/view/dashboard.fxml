@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<ScrollPane xmlns="http://javafx.com/javafx/17.0.12"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pe.edu.upeu.syselectrotech.controller.DashboardController"
+            fitToWidth="true" styleClass="content-scroll"
+            stylesheets="@../css/erp-theme.css">
+  <content>
+    <VBox spacing="0" style="-fx-background-color:#F1F5F9;">
+
+        <!-- Header -->
+        <VBox styleClass="page-header">
+            <Label text="Dashboard Ejecutivo" styleClass="page-title"/>
+            <Label fx:id="lblFecha" text="Lunes, 1 de Junio 2026"
+                   styleClass="page-breadcrumb"/>
+        </VBox>
+
+        <!-- KPI Cards -->
+        <HBox spacing="16" style="-fx-padding:0 24 16 24;">
+            <!-- Ventas del Día -->
+            <HBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="16" alignment="CENTER_LEFT">
+                <StackPane styleClass="kpi-icon-box, kpi-icon-blue">
+                    <Label text="💰" style="-fx-font-size:22px;"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Ventas del Día" styleClass="kpi-label"/>
+                    <Label fx:id="kpiVentasDia" text="S/ 0.00" styleClass="kpi-value, kpi-value-blue"/>
+                    <Label fx:id="kpiVentasTrend" text="↑ 0 transacciones hoy" styleClass="kpi-trend-up"/>
+                </VBox>
+            </HBox>
+            <!-- Productos -->
+            <HBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="16" alignment="CENTER_LEFT">
+                <StackPane styleClass="kpi-icon-box, kpi-icon-green">
+                    <Label text="📦" style="-fx-font-size:22px;"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Productos" styleClass="kpi-label"/>
+                    <Label fx:id="kpiProductos" text="0" styleClass="kpi-value, kpi-value-green"/>
+                    <Label text="En inventario activo" styleClass="kpi-trend-up"/>
+                </VBox>
+            </HBox>
+            <!-- Clientes -->
+            <HBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="16" alignment="CENTER_LEFT">
+                <StackPane styleClass="kpi-icon-box, kpi-icon-purple" style="-fx-background-color:#F5F3FF;">
+                    <Label text="👥" style="-fx-font-size:22px;"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Clientes" styleClass="kpi-label"/>
+                    <Label fx:id="kpiClientes" text="0" styleClass="kpi-value"
+                           style="-fx-text-fill:#7C3AED;"/>
+                    <Label text="Registrados en el sistema" styleClass="kpi-trend-up"/>
+                </VBox>
+            </HBox>
+            <!-- Stock Bajo -->
+            <HBox styleClass="kpi-card" HBox.hgrow="ALWAYS" spacing="16" alignment="CENTER_LEFT">
+                <StackPane styleClass="kpi-icon-box, kpi-icon-red">
+                    <Label text="⚠" style="-fx-font-size:22px;"/>
+                </StackPane>
+                <VBox spacing="2">
+                    <Label text="Stock Bajo" styleClass="kpi-label"/>
+                    <Label fx:id="kpiStockBajo" text="0" styleClass="kpi-value, kpi-value-red"/>
+                    <Label text="Productos con stock crítico" styleClass="kpi-trend-down"/>
+                </VBox>
+            </HBox>
+        </HBox>
+
+        <!-- Gráficos -->
+        <HBox spacing="16" style="-fx-padding:0 24 16 24;">
+            <!-- BarChart Ventas por Mes -->
+            <VBox styleClass="chart-card" HBox.hgrow="ALWAYS" spacing="8">
+                <Label text="Ventas por Mes" styleClass="chart-title"/>
+                <Label text="Últimos 6 meses · Importes en S/" styleClass="chart-subtitle"/>
+                <BarChart fx:id="barVentas" styleClass="chart-area"
+                          prefHeight="220" animated="true" legendVisible="false">
+                    <xAxis><CategoryAxis label=""/></xAxis>
+                    <yAxis><NumberAxis label=""/></yAxis>
+                </BarChart>
+            </VBox>
+            <!-- PieChart Productos por Categoría -->
+            <VBox styleClass="chart-card" prefWidth="320" spacing="8">
+                <Label text="Productos por Categoría" styleClass="chart-title"/>
+                <Label text="Distribución actual de inventario" styleClass="chart-subtitle"/>
+                <PieChart fx:id="pieCategoria" styleClass="chart-area"
+                          prefHeight="220" labelsVisible="true" animated="true"/>
+            </VBox>
+        </HBox>
+
+        <!-- Tabla Últimas Ventas -->
+        <VBox styleClass="chart-card" style="-fx-margin:0 24 24 24; -fx-padding:16 20 16 20;
+              -fx-background-radius:12;" spacing="10">
+            <HBox alignment="CENTER_LEFT">
+                <VBox spacing="2">
+                    <Label text="Últimas Transacciones" styleClass="chart-title"/>
+                    <Label text="Registro de ventas recientes" styleClass="chart-subtitle"/>
+                </VBox>
+            </HBox>
+            <TableView fx:id="tblUltimasVentas" prefHeight="200"
+                       style="-fx-background-color:transparent; -fx-border-color:#E2E8F0;
+                              -fx-border-radius:8; -fx-background-radius:8;">
+                <columns>
+                    <TableColumn fx:id="colFecha"   text="Fecha"    prefWidth="150"/>
+                    <TableColumn fx:id="colCliente" text="Cliente"  prefWidth="200"/>
+                    <TableColumn fx:id="colTotal"   text="Total S/" prefWidth="120"/>
+                    <TableColumn fx:id="colSerie"   text="Serie"    prefWidth="100"/>
+                    <TableColumn fx:id="colEstado"  text="Estado"   prefWidth="100"/>
+                </columns>
+                <placeholder>
+                    <Label text="No hay transacciones registradas"
+                           style="-fx-text-fill:#94A3B8; -fx-font-size:13px;"/>
+                </placeholder>
+            </TableView>
+        </VBox>
+
+        <VBox.margin><Insets bottom="24" left="24" right="24"/></VBox.margin>
+    </VBox>
+  </content>
+</ScrollPane>

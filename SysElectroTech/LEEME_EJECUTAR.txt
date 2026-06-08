@@ -1,0 +1,9 @@
+SysElectroTech - listo para ejecutar
+
+1. Abre la carpeta SysElectroTech.
+2. Haz doble clic en ejecutar.bat.
+3. Inicia sesion con:
+   Usuario: admin
+   Clave: admin123
+
+Se completaron los modulos de Registro de Ventas y Reportes.
